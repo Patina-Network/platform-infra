@@ -26,7 +26,7 @@ jobs:
         uses: tahminator/pipeline/actions/setup@a424f92d486342e1255fcdf377a7569eb230aabe # 1.0.97
         with:
           LINT_CI: true
-          GITHUB_SCRIPTS_DIR: ./.github/scripts
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           INSTALL_PULUMI: true
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -52,8 +52,8 @@ jobs:
 
       - name: Run Pulumi Refresh
         shell: bash
-        run: bun run .github/scripts/src/pulumi/refresh
+        run: bun run .ci/scripts/src/pulumi/refresh
 
       - name: Run Pulumi Up
         shell: bash
-        run: bun run .github/scripts/src/pulumi/up
+        run: bun run .ci/scripts/src/pulumi/up

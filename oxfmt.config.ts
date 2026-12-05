@@ -3,5 +3,5 @@ import { defineConfig } from "oxfmt";
 
 export default defineConfig({
   ...shared,
-  ignorePatterns: [...(shared.ignorePatterns ?? []), "sdks", ".github/scripts"],
+  ignorePatterns: [...(shared.ignorePatterns ?? []), "sdks", ".ci/scripts"],
 });
