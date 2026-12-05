@@ -28,7 +28,7 @@ jobs:
         uses: tahminator/pipeline/actions/setup@a424f92d486342e1255fcdf377a7569eb230aabe # 1.0.97
         with:
           LINT_CI: true
-          GITHUB_SCRIPTS_DIR: ./.github/scripts
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           INSTALL_PULUMI: true
           INSTALL_JUST: true
           INSTALL_SOPS: true
@@ -66,7 +66,7 @@ jobs:
         uses: tahminator/pipeline/actions/setup@a424f92d486342e1255fcdf377a7569eb230aabe # 1.0.97
         with:
           LINT_CI: true
-          GITHUB_SCRIPTS_DIR: ./.github/scripts
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           INSTALL_PULUMI: true
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
@@ -87,7 +87,7 @@ jobs:
         run: just install
 
       - name: Run Pulumi Preview
-        run: bun run .github/scripts/src/pulumi/preview --prId=${{ github.event.number }}
+        run: bun run .ci/scripts/src/pulumi/preview --prId=${{ github.event.number }}
 
   createTag:
     name: Create new tag
@@ -107,7 +107,7 @@ jobs:
         uses: tahminator/pipeline/actions/setup@a424f92d486342e1255fcdf377a7569eb230aabe # 1.0.97
         with:
           LINT_CI: true
-          GITHUB_SCRIPTS_DIR: ./.github/scripts
+          GITHUB_SCRIPTS_DIR: ./.ci/scripts
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
