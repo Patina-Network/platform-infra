@@ -70,13 +70,7 @@ export const VAULT_ACCESS = {
     {
       kind: "group",
       name: "sops-administrators",
-      members: [
-        "Tahmid Ahmed",
-        "Henry Chen",
-        "Arshadul Monir",
-        "Ryan Min",
-        "Angela Yu",
-      ],
+      members: ["Tahmid Ahmed", "Henry Chen", "Arshadul Monir", "Ryan Min", "Angela Yu"],
       roles: KEY_VAULT_READER_ROLES,
     },
     {
