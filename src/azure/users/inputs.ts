@@ -226,6 +226,14 @@ export const AZURE_USERS = {
     mailNickname: "ritika.deb",
     userPrincipalName: "ritika.deb@patinanetwork.onmicrosoft.com",
   },
+  "Andrea Matsudaira": {
+    newUser: true,
+    entraRoles: ["globalReader"],
+    azureRoles: ["reader"],
+    mail: "andrea.matsudaira@patinanetwork.onmicrosoft.com",
+    mailNickname: "andrea.matsudaira",
+    userPrincipalName: "andrea.matsudaira@patinanetwork.onmicrosoft.com",
+  },
 } as const satisfies Record<AzureUserFullName, AzureUser>;
 
 export type AzureUserName = keyof typeof AZURE_USERS;
