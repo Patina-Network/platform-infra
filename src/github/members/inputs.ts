@@ -31,6 +31,8 @@ export const MEMBERS = [
   { username: "schen25", role: "member" },
   { username: "Pendoof", role: "member" },
   { username: "h3len4h", role: "member" },
+  { username: "RitikaDeb", role: "member" },
+  { username: "013MSI", role: "member" },
 ] as const satisfies readonly GithubMember[];
 
 export type GithubUsername = (typeof MEMBERS)[number]["username"];
