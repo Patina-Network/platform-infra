@@ -41,6 +41,8 @@ export const TEAMS = {
       { username: "ThisRyanZhou", role: "member" },
       { username: "schen25", role: "member" },
       { username: "Pendoof", role: "member" },
+      { username: "RitikaDeb", role: "member" },
+      { username: "013MSI", role: "member" },
     ],
   },
   patchats: {
