@@ -16,18 +16,18 @@
     "fmt:fix": "oxfmt --write ."
   },
   "dependencies": {
-    "@tahminator/pipeline": "1.0.101-beta.gc00cf1fd",
+    "@tahminator/pipeline": "1.0.108",
     "lodash": "^4.18.1",
-    "yargs": "^18.0.0"
+    "yargs": "^18.2.0"
   },
   "devDependencies": {
     "@Patina-Network/cicd-config": "github:Patina-Network/cicd-config#a54b3e5d8b373be5254ce1cec44cfabdec1d5189",
-    "@types/bun": "^1.3.6",
-    "@types/lodash": "^4.17.24",
+    "@types/bun": "^1.4.5",
+    "@types/lodash": "^4.17.28",
     "@types/yargs": "^17.0.35",
-    "oxfmt": "^0.72.0",
-    "oxlint": "^1.87.0",
-    "oxlint-tsgolint": "^7.0.2003",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "7"
   }
 }
