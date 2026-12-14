@@ -18,3 +18,19 @@ export const AKS_RBAC_ROLE_IDS = {
    */
   admin: "b1ff04bb-8a4e-4dc4-8eb5-8693973ce19b",
 } as const;
+
+/**
+ * Kubernetes data actions (Azure RBAC for Kubernetes Authorization) needed to manage the rollout
+ * of a Deployment, e.g. `kubectl rollout restart|undo|pause|resume deployment/<name>`.
+ *
+ * `rollout restart` is a PATCH on the deployment's pod template, so `write` (create/update/patch)
+ * is required. Read access to ReplicaSets/Pods for `rollout status|history` comes from the
+ * existing cluster-wide reader role.
+ *
+ * __NOTE:__ Azure RBAC is not field-level: `deployments/write` also permits editing other fields
+ * (image, replicas, ...) in the namespace it's scoped to. `delete` is intentionally left out.
+ */
+export const AKS_DEPLOYMENT_ROLLOUT_DATA_ACTIONS = [
+  "Microsoft.ContainerService/managedClusters/apps/deployments/read",
+  "Microsoft.ContainerService/managedClusters/apps/deployments/write",
+] as const;
