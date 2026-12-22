@@ -28,7 +28,7 @@ export const ORGANIZATION_RULESETS = {
     requiredWorkflows: [
       {
         repository: "cicd-config",
-        path: ".github/workflows/ruleset-validate-cicd.yaml",
+        path: ".github/workflows/ruleset.yaml",
         ref: "refs/heads/main",
       },
     ],
