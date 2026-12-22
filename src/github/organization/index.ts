@@ -1,3 +1,4 @@
+import "@/github/organization/rulesets";
 import "@/github/organization/secrets";
 import * as github from "@pulumi/github";
 
