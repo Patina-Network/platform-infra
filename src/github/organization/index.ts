@@ -1,5 +1,6 @@
 import "@/github/organization/rulesets";
 import "@/github/organization/secrets";
+import "@/github/organization/variables";
 import * as github from "@pulumi/github";
 
 import { GITHUB_OWNER } from "@/github/inputs";
