@@ -3,7 +3,7 @@ import type { RepositoryRulesetRules } from "@pulumi/github/types/input";
 import type { LiteralUnion } from "type-fest";
 
 import type { GITHUB_OWNER } from "@/github/inputs";
-import type { OrganizationActionsVariableName } from "@/github/organization/inputs";
+import type { OrganizationActionsVariableName } from "@/github/organization/variables/inputs";
 
 import {
   DEFAULT_SONARCLOUD_ANALYSIS_JOB_NAME,

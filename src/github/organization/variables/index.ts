@@ -1,7 +1,7 @@
 import * as github from "@pulumi/github";
 
 import { GITHUB_OWNER } from "@/github/inputs";
-import { ORGANIZATION_ACTIONS_VARIABLES } from "@/github/organization/inputs";
+import { ORGANIZATION_ACTIONS_VARIABLES } from "@/github/organization/variables/inputs";
 import { provider } from "@/github/provider";
 
 const getOrgActionsVariableResourceName = (variableName: string) =>
