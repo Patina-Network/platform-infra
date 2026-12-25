@@ -15,6 +15,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Some GitHub runners are on AWS, whose metadata endpoint makes Azure SDKs (e.g. SOPS) fail
+  # before they try the `azure/login` session, so select that session explicitly.
+  AZURE_TOKEN_CREDENTIALS: AzureCLICredential
+
 jobs:
   test:
     name: Run Tests
