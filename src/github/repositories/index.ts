@@ -1,5 +1,4 @@
 import "@/github/repositories/secrets";
-import "@/github/repositories/variables";
 import * as github from "@pulumi/github";
 
 import { GITHUB_OWNER } from "@/github/inputs";
@@ -40,6 +39,9 @@ const getRepositoryTeamAccessResourceName = (
   teamName: string,
   permission: GithubTeamPermission,
 ) => `${GITHUB_OWNER}-repository-${repositoryName}-team-${teamName}-${permission}`;
+
+const getRepositoryActionsVariableResourceName = (repositoryName: string, variableName: string) =>
+  `${GITHUB_OWNER}-repository-${repositoryName}-actions-variable-${variableName}`;
 
 const getDefaultBranchRulesetResourceName = (repositoryName: string) =>
   `${GITHUB_OWNER}-repository-${repositoryName}-default-branch-ruleset`;
@@ -133,6 +135,22 @@ export const githubRepositoryTeamAccess = Object.entries(REPOSITORIES).flatMap(
       ...createTeamAccess("triage", repositoryConfig.triage),
     ];
   },
+);
+
+export const githubRepositoryActionsVariables = Object.entries(REPOSITORIES).flatMap(
+  ([repositoryName, repositoryConfig]) =>
+    Object.entries(repositoryConfig.actionsVariableOverrides).map(
+      ([variableName, value]) =>
+        new github.ActionsVariable(
+          getRepositoryActionsVariableResourceName(repositoryName, variableName),
+          {
+            repository: githubRepositories[repositoryName].name,
+            variableName,
+            value,
+          },
+          { provider },
+        ),
+    ),
 );
 
 export const githubRepositoryDefaultBranchRulesets = Object.entries(REPOSITORIES).map(

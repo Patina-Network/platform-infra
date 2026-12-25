@@ -99,7 +99,7 @@ type GithubRepository<
    *
    * Overrides organization-wide Actions variables for this repository only, e.g. to try a new runner before changing it for everyone.
    */
-  actionsVariableOverrides?: readonly { name: OrganizationActionsVariableName; value: string }[];
+  actionsVariableOverrides: Partial<Record<OrganizationActionsVariableName, string>>;
   /** Specifies if the repository should be archived. **NOTE** the GitHub API does not support unarchiving via this provider. */
   archived: boolean;
 };
@@ -168,6 +168,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: true,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -192,6 +193,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -243,6 +245,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -288,6 +291,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -340,6 +344,7 @@ export const REPOSITORIES = defineRepositories({
         visibility: "public",
         maintain: ["@Patina-Network/admin"],
         monorepo: false,
+        actionsVariableOverrides: {},
         archived: false,
         push: ALL_GITHUB_TEAMS,
         triage: [],
@@ -392,6 +397,7 @@ export const REPOSITORIES = defineRepositories({
     templatedFrom: undefined,
     visibility: "public",
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     maintain: ["@Patina-Network/admin"],
     push: ALL_GITHUB_TEAMS,
@@ -456,6 +462,7 @@ export const REPOSITORIES = defineRepositories({
     templatedFrom: undefined,
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -499,6 +506,7 @@ export const REPOSITORIES = defineRepositories({
     templatedFrom: undefined,
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -524,6 +532,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -569,6 +578,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: true,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -638,6 +648,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -671,6 +682,7 @@ export const REPOSITORIES = defineRepositories({
     visibility: "public",
     maintain: ["@Patina-Network/admin"],
     monorepo: false,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
@@ -700,6 +712,7 @@ export const REPOSITORIES = defineRepositories({
     maintain: ["@Patina-Network/admin"],
     // private repo, can't run sonar in here.
     monorepo: true,
+    actionsVariableOverrides: {},
     archived: false,
     push: ALL_GITHUB_TEAMS,
     triage: [],
