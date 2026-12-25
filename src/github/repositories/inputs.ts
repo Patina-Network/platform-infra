@@ -94,7 +94,11 @@ type GithubRepository<
   mainBranchRequiredReviewers: readonly MainBranchRequiredReviewer[];
   /** if set to `true`, will exclude default `SonarCloud Code Analysis` status check. You are expected to register your own multi-scanner status checks instead. */
   monorepo: boolean;
-  /** Overrides organization-wide Actions variables for this repository only, e.g. to try a new runner before changing it for everyone. */
+  /**
+   * NEVER PUT SECRETS HERE. Use `src/github/repositories/secrets/<repository>.yaml` instead, edited with `just edit <file>`.
+   *
+   * Overrides organization-wide Actions variables for this repository only, e.g. to try a new runner before changing it for everyone.
+   */
   actionsVariableOverrides?: readonly { name: OrganizationActionsVariableName; value: string }[];
   /** Specifies if the repository should be archived. **NOTE** the GitHub API does not support unarchiving via this provider. */
   archived: boolean;
