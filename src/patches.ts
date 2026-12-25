@@ -1,6 +1,6 @@
 import { Temporal } from "@js-temporal/polyfill";
 
-type KeyToTupleObj<T> = { [K in keyof T]: [K, T[K]] };
+type KeyToTupleObj<T> = { [K in keyof T]-?: [K, Required<T>[K]] };
 type Tuple<T> = KeyToTupleObj<T>[keyof T];
 
 // @ts-expect-error slight mismatches in types are ok.
