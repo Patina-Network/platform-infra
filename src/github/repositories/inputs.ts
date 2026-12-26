@@ -663,7 +663,11 @@ export const REPOSITORIES = defineRepositories({
         ],
       },
     },
-    mainBranchProtectionBypass: [],
+    mainBranchProtectionBypass: [
+      {
+        team: "@Patina-Network/infra",
+      },
+    ],
     mainBranchRequiredReviewers: [
       {
         team: "@Patina-Network/infra",
