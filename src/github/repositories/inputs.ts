@@ -705,6 +705,35 @@ export const REPOSITORIES = defineRepositories({
       },
     ],
   },
+  "gcx-token": {
+    description: "Grafana gcx token tooling for Patina Network",
+    url: undefined,
+    bootstrap: false,
+    oldName: undefined,
+    fork: undefined,
+    templatedFrom: undefined,
+    visibility: "public",
+    maintain: ["@Patina-Network/admin"],
+    monorepo: false,
+    actionsVariableOverrides: {},
+    archived: false,
+    push: ALL_GITHUB_TEAMS,
+    triage: [],
+    repositorySettingOverrides: {},
+    mainBranchProtectionOverrides: {},
+    mainBranchProtectionBypass: [
+      {
+        team: "@Patina-Network/infra",
+      },
+    ],
+    mainBranchRequiredReviewers: [
+      {
+        team: "@Patina-Network/infra",
+        filePatterns: ["**/*"],
+        minimumApprovals: 1,
+      },
+    ],
+  },
   docs: {
     description: "Documentation site for all things Patina Network",
     url: "https://docs.patinanetwork.org",
