@@ -1,6 +1,8 @@
 import "@/github/repositories/secrets";
 import * as github from "@pulumi/github";
 
+import type { GithubTeamName } from "@/github/teams/inputs";
+
 import { GITHUB_OWNER } from "@/github/inputs";
 import { provider } from "@/github/provider";
 import { DEFAULT_SONARCLOUD_ANALYSIS_JOB_NAME, GITHUB_APP_ID } from "@/github/repositories/const";
@@ -17,7 +19,10 @@ import { githubTeams } from "@/github/teams";
 import { mergeWithConcatArrays } from "@/utils";
 
 type GithubRepositoryMap = Record<GithubRepositoryName, github.Repository>;
-type GithubTeamPermission = "maintain" | "push" | "triage";
+
+/** Highest permission first. */
+const GITHUB_TEAM_PERMISSIONS = ["maintain", "push", "triage"] as const;
+type GithubTeamPermission = (typeof GITHUB_TEAM_PERMISSIONS)[number];
 
 function getTeamName(teamReference: GithubTeamReference) {
   return teamReference.replace(`@${GITHUB_OWNER}/`, "") as keyof typeof githubTeams;
@@ -98,15 +103,23 @@ export const githubRepositories: GithubRepositoryMap = Object.fromEntries(
 
 export const githubRepositoryTeamAccess = Object.entries(REPOSITORIES).flatMap(
   ([repositoryName, repositoryConfig]) => {
-    const createTeamAccess = (
-      permission: GithubTeamPermission,
-      teamReferences: readonly GithubTeamReference[],
-    ) =>
-      teamReferences.map((teamReference) => {
+    // GitHub stores one permission per team per repository, so a team listed under several
+    // permissions (e.g. `admin` in both `maintain` and `push: ALL_GITHUB_TEAMS`) gets a single
+    // resource with its highest permission. Separate resources would overwrite each other on every apply.
+    const teamPermissions = new Map<GithubTeamName, GithubTeamPermission>();
+    for (const permission of GITHUB_TEAM_PERMISSIONS) {
+      for (const teamReference of repositoryConfig[permission]) {
         const teamName = getTeamName(teamReference);
+        if (!teamPermissions.has(teamName)) {
+          teamPermissions.set(teamName, permission);
+        }
+      }
+    }
 
-        return new github.TeamRepository(
-          getRepositoryTeamAccessResourceName(repositoryName, String(teamName), permission),
+    return [...teamPermissions].map(
+      ([teamName, permission]) =>
+        new github.TeamRepository(
+          getRepositoryTeamAccessResourceName(repositoryName, teamName, permission),
           {
             permission,
             repository: githubRepositories[repositoryName].name,
@@ -119,21 +132,15 @@ export const githubRepositoryTeamAccess = Object.entries(REPOSITORIES).flatMap(
                   {
                     name: getRepositoryTeamAccessResourceName(
                       repositoryConfig.oldName,
-                      String(teamName),
+                      teamName,
                       permission,
                     ),
                   },
                 ]
               : undefined,
           },
-        );
-      });
-
-    return [
-      ...createTeamAccess("maintain", repositoryConfig.maintain),
-      ...createTeamAccess("push", repositoryConfig.push),
-      ...createTeamAccess("triage", repositoryConfig.triage),
-    ];
+        ),
+    );
   },
 );
 
