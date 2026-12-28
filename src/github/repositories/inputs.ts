@@ -721,14 +721,10 @@ export const REPOSITORIES = defineRepositories({
     triage: [],
     repositorySettingOverrides: {},
     mainBranchProtectionOverrides: {},
-    mainBranchProtectionBypass: [
-      {
-        team: "@Patina-Network/infra",
-      },
-    ],
+    mainBranchProtectionBypass: [],
     mainBranchRequiredReviewers: [
       {
-        team: "@Patina-Network/infra",
+        team: "@Patina-Network/dino",
         filePatterns: ["**/*"],
         minimumApprovals: 1,
       },
