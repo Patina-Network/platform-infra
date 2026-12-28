@@ -21,7 +21,7 @@ env:
 jobs:
   reconcile:
     name: Reconcile Pulumi
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
 
     steps:
       - name: Checkout Repository
