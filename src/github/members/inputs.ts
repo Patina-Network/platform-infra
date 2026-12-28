@@ -22,7 +22,6 @@ export const MEMBERS = [
   { username: "patinanetwork-sa", role: "member" },
   { username: "luoh00", role: "member" },
   { username: "angelayu0530", role: "member" },
-  { username: "naanci", role: "member" },
   { username: "Kxlcl", role: "member" },
   { username: "14c4", role: "member" },
   { username: "brian10101", role: "member" },
