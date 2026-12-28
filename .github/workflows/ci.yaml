@@ -23,7 +23,7 @@ env:
 jobs:
   test:
     name: Run Tests
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
 
     steps:
       - name: Checkout Repository
@@ -56,7 +56,7 @@ jobs:
   preview:
     name: Preview Pulumi changes
     needs: [test]
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
 
     if: github.event_name == 'pull_request'
 
@@ -96,7 +96,7 @@ jobs:
 
   createTag:
     name: Create new tag
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.UBUNTU_RUNNER }}
     needs: [test]
 
     if: github.ref_name == 'main'
